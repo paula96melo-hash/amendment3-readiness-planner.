@@ -29,7 +29,7 @@ $("toMap").onclick = () => setTab("map");
 function setTab(t) {
   document.querySelectorAll(".tab").forEach(s => s.hidden = s.id !== "tab-" + t);
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("kpibar").hidden = t === "agents";
+  $("kpibar").hidden = t === "agents" || t === "about";
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
@@ -198,4 +198,5 @@ renderPick(); say("bot", "Hi, I'm Marcus. Ask me a question about what you see i
 buildHelpers();
 renderSetup();
 render();
-setTab("setup");
+setTab("about");
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => setTab(b.dataset.go));
