@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment 3 Readiness Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Amendment 3 Readiness Planner</h1>
+  <p>Help small Florida counties cut running costs by fixing the process first, then planning what they can afford to keep.</p>
+  <span class="tag">Demo with sample data · one service: buying something, from request to payment</span>
+</header>
+<main>
+  <section>
+    <h2>1. Map the process, find the slow step and the money</h2>
+    <p class="help">Each box is one step. The bar shows how busy the step is. The red-outlined step is the <b>constraint</b>: the step that limits the whole process.</p>
+    <div id="map"></div>
+  </section>
+  <section>
+    <h2>2. What if we change it?</h2>
+    <p class="help">Tick options. The order matters: improve the process first, then share services, then cut, and merge last.
+      <button id="best" class="btn">Try the recommended mix</button> <button id="reset" class="btn ghost">Start over</button></p>
+    <div id="options"></div>
+    <div id="warnings"></div>
+  </section>
+  <section>
+    <h2>3. Results</h2>
+    <div id="kpis" class="kpis"></div>
+    <p id="gap" class="gap"></p>
+  </section>
+  <section>
+    <h2>4. The plan for the commissioners</h2>
+    <pre id="plan"></pre>
+    <button id="copy" class="btn">Copy the plan</button>
+  </section>
+</main>
+<footer>Sample data only. The Board of County Commissioners makes the decisions.</footer>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
