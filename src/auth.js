@@ -10,12 +10,15 @@ function setMode(m) {
   $("authSwitch").textContent = m === "in" ? "No account yet? Create one" : "Already have an account? Sign in";
   $("authMsg").textContent = "";
 }
+let guest = false;
 async function showFor(session) {
-  const loggedIn = !!session;
+  const loggedIn = !!session || guest;
   $("login").hidden = loggedIn;
   $("app").hidden = !loggedIn;
   $("userbar").hidden = !loggedIn;
   if (!loggedIn) return;
+  if (!session) { $("who").textContent = "Guest"; $("role").textContent = "Viewing the demo"; $("signout").textContent = "Back to sign in"; return; }
+  $("signout").textContent = "Sign out";
   $("who").textContent = session.user.email;
   const { data } = await sb.from("profiles").select("role").eq("id", session.user.id).maybeSingle();
   $("role").textContent = data?.role === "super_admin" ? "Super admin" : "Staff";
@@ -34,7 +37,8 @@ $("authForm").onsubmit = async e => {
     $("authMsg").textContent = error ? error.message : "";
   }
 };
-$("signout").onclick = () => sb.auth.signOut();
+$("guest").onclick = () => { guest = true; showFor(null); };
+$("signout").onclick = async () => { guest = false; await sb.auth.signOut(); const { data } = await sb.auth.getSession(); showFor(data.session); };
 sb.auth.onAuthStateChange((_ev, session) => showFor(session));
 sb.auth.getSession().then(({ data }) => showFor(data.session));
 setMode("in");
