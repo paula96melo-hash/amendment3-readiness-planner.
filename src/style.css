@@ -26,3 +26,8 @@ pre{white-space:pre-wrap;background:#f8fafc;border:1px solid #dde3ea;border-radi
 .btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}.btn.ghost{background:#e6ebf0;color:var(--navy)}
 footer{text-align:center;color:#52606d;font-size:13px;padding:20px}
 @media(max-width:600px){.step{flex-wrap:wrap}.nums{text-align:left;min-width:0}}
+
+#userbar{background:#0d2238;color:#dbe7f3;font-size:14px;padding:8px 16px;text-align:right}#userbar .btn{padding:4px 10px;margin-left:8px}
+.loginbox{max-width:420px;margin:24px auto}.loginbox label{display:block;font-size:14px;margin:10px 0;color:#52606d}
+.loginbox input{display:block;width:100%;padding:10px;border:1px solid #c5ced8;border-radius:8px;font-size:16px;margin-top:4px}
+.loginbox .btn{width:100%;padding:11px;margin-top:6px}.loginbox a{color:var(--teal);font-size:14px}

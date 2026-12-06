@@ -7,11 +7,24 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="userbar" hidden><span id="who"></span> · <b id="role"></b> <button id="signout" class="btn ghost">Sign out</button></div>
 <header>
   <h1>Amendment 3 Readiness Planner</h1>
   <p>Help small Florida counties cut running costs by fixing the process first, then planning what they can afford to keep.</p>
   <span class="tag">Demo with sample data · one service: buying something, from request to payment</span>
 </header>
+<section id="login" class="loginbox">
+  <h2 id="authTitle">Sign in</h2>
+  <p class="help">Counties sign in to see their own plan. This demo has sample data only.</p>
+  <form id="authForm">
+    <label>Email<input id="email" type="email" required autocomplete="email"></label>
+    <label>Password (at least 6 characters)<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+    <button id="authGo" class="btn" type="submit">Sign in</button>
+  </form>
+  <p id="authMsg" class="help"></p>
+  <a href="#" id="authSwitch" onclick="return false">No account yet? Create one</a>
+</section>
+<div id="app" hidden>
 <main>
   <section>
     <h2>1. Map the process, find the slow step and the money</h2>
@@ -36,9 +49,12 @@
     <button id="copy" class="btn">Copy the plan</button>
   </section>
 </main>
+</div>
 <footer>Sample data only. The Board of County Commissioners makes the decisions.</footer>
+<script src="config.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>
 <script src="app.js"></script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
