@@ -71,3 +71,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 .x{background:none;border:0;color:var(--red);cursor:pointer;font-size:16px}
 #stepTable{min-width:1000px}#stepTable td:nth-child(2) input{min-width:190px}#stepTable td:nth-child(3) input{min-width:170px}
 #stepTable td:nth-child(n+4) input{min-width:70px}
+
+.helper{border-left:6px solid var(--teal);background:linear-gradient(90deg,#f1fafa,#fff 40%)}
+.hHead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.hHead small{display:block}
+.av{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:1px solid #bfe0e1;background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer}.chip:hover{background:var(--teal2)}.chip.main{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.hChat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}.hChat:empty{display:none}.hChat .msg{margin:0}
+.hForm{display:flex;gap:8px;margin-top:10px}.hForm input{flex:1;padding:10px;border:1px solid #c9d3de;border-radius:10px;font-size:15px}

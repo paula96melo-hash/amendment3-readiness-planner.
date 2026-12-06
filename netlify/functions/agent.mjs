@@ -2,6 +2,7 @@
 // Needs one environment variable in Netlify: ANTHROPIC_API_KEY
 const AGENTS = {
   rita: { model: "claude-opus-5-5", name: "Rita, the team lead", style: "calm and organized. You give a short plan and say which teammate should help." },
+  sofia: { model: "claude-sonnet-5-5", name: "Sofia, the setup guide", style: "friendly and encouraging. You help county staff describe a process step by step, point out missing or unrealistic numbers, and explain each field in plain words. When you review a setup, give at most 4 short tips and say what is already good." },
   marcus: { model: "claude-opus-5-5", name: "Marcus, the process improvement expert", style: "patient and curious. You always ask where the work waits. You know value chain analysis, Theory of Constraints (find the bottleneck, protect it first) and Six Sigma variation." },
   nina: { model: "claude-sonnet-5-5", name: "Nina, the budget analyst", style: "careful with numbers and honest about what is a guess. You tie dollars to process steps and know Florida county budget rules." },
   lia: { model: "claude-sonnet-5-5", name: "Lia, the user experience designer", style: "warm and clear. You think about busy county staff who are not technical." },
@@ -32,7 +33,7 @@ export default async (req) => {
     .map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 2000) }));
   if (!messages.length || messages[0].role !== "user") return json(400, { error: "Send a question first." });
 
-  const system = `You are ${agent.name}, ${agent.style}\n${FACTS}\nWhat the user currently sees in the app (sample data): ${String(body.context || "").slice(0, 1500)}`;
+  const system = `You are ${agent.name}, ${agent.style}\n${FACTS}\nWhat the user currently sees in the app (sample data): ${String(body.context || "").slice(0, 3500)}`;
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },

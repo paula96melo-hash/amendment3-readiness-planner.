@@ -119,9 +119,56 @@ $("copy").onclick = () => { navigator.clipboard.writeText($("plan").textContent)
 $("reset").onclick = () => { selected = []; render(); };
 $("best").onclick = () => { selected = ["i1", "i2", "i3", "s1"]; render(); };
 
+// ---------- Helpers inside each tab ----------
+function setupText() {
+  return `Set up tab. County: ${D.county}; yearly general revenue $${D.generalRevenue}; expected loss ${D.lossPercent}%; requests per month ${D.ordersPerMonth}. Steps: ` +
+    D.steps.map((s, i) => `${i + 1}. ${s.name} (${s.owner}) hours ${s.hours}, $${s.rate}/hour, wait ${s.wait} days, swing ${s.sd} days, capacity ${s.cap}/month`).join("; ") + ".";
+}
+const HELPERS = {
+  setup: { agent: "sofia", name: "Sofia", role: "Setup guide", tip: "Ask me anything about filling in the steps.", review: "Please review my setup and give me tips.",
+    chips: ["What is the swing?", "How do I find the capacity?", "What if I do not know the numbers?"] },
+  map: { agent: "marcus", name: "Marcus", role: "Process expert", tip: "Ask me about the constraint, waiting time or variation.", review: "Explain what these cards tell me.",
+    chips: ["Why is this step the constraint?", "What should I fix first?", "What does swing mean for a county?"] },
+  whatif: { agent: "nina", name: "Nina", role: "Budget analyst", tip: "Ask me about savings, costs or the order of the options.", review: "Which options look best, and why?",
+    chips: ["Why improve before cutting?", "Is my mix realistic?", "What is missing from these savings?"] },
+  plan: { agent: "rita", name: "Rita", role: "Team lead", tip: "Ask me how to present this plan to the commissioners.", review: "How should I present this plan in two minutes?",
+    chips: ["What will commissioners ask?", "What are the risks?", "What is the next step for the county?"] }
+};
+async function callAgent(agent, messages, context) {
+  const token = window.getToken ? await window.getToken() : null;
+  if (!token) return { error: "Please sign in first. Guests cannot chat with the agents." };
+  try {
+    const r = await fetch("/.netlify/functions/agent", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token },
+      body: JSON.stringify({ agent, messages, context }) });
+    const data = await r.json();
+    return r.ok ? { reply: data.reply } : { error: data.error || "something went wrong." };
+  } catch (e) { return { error: "could not reach the agent server." }; }
+}
+function buildHelpers() {
+  Object.entries(HELPERS).forEach(([tab, h]) => {
+    const box = document.createElement("div"); box.className = "card helper";
+    box.innerHTML = `<div class="hHead"><div class="av">${h.name[0]}</div><div><b>Ask ${h.name}, ${h.role.toLowerCase()}</b><small>${h.tip}</small></div></div>
+      <div class="chips">${[h.review, ...h.chips].map((c, i) => `<button type="button" class="chip ${i === 0 ? "main" : ""}">${i === 0 ? "✨ " : ""}${c}</button>`).join("")}</div>
+      <div class="hChat"></div>
+      <form class="hForm"><input placeholder="Type your question..." autocomplete="off"><button class="btn">Ask</button></form>`;
+    $("tab-" + tab).appendChild(box);
+    const chat = box.querySelector(".hChat"), input = box.querySelector("input"), hist = [];
+    const add = (cls, t) => { const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = t; chat.appendChild(d); chat.scrollTop = 1e6; return d; };
+    const ask = async q => {
+      if (!q) return; input.value = ""; hist.push({ role: "user", content: q }); add("me", q);
+      const w = add("bot", "Thinking...");
+      const res = await callAgent(h.agent, hist, (tab === "setup" ? setupText() + " " : "The user is on the " + tab + " tab. ") + summary());
+      w.textContent = res.reply || "Sorry: " + res.error;
+      if (res.reply) hist.push({ role: "assistant", content: res.reply }); else hist.pop();
+    };
+    box.querySelectorAll(".chip").forEach(b => b.onclick = () => ask(b.textContent.replace("✨ ", "")));
+    box.querySelector("form").onsubmit = e => { e.preventDefault(); ask(input.value.trim()); };
+  });
+}
+
 // ---------- Agents ----------
 const AGENTS = [
-  ["rita", "Rita", "Team lead", "opus"], ["marcus", "Marcus", "Process expert", "opus"], ["nina", "Nina", "Budget analyst", "sonnet"],
+  ["sofia", "Sofia", "Setup guide", "sonnet"], ["rita", "Rita", "Team lead", "opus"], ["marcus", "Marcus", "Process expert", "opus"], ["nina", "Nina", "Budget analyst", "sonnet"],
   ["lia", "Lia", "Designer", "sonnet"], ["bruno", "Bruno", "Builder", "sonnet"], ["tess", "Tess", "Tester", "haiku"]
 ];
 let agent = "marcus", history = [];
@@ -148,6 +195,7 @@ $("chatForm").onsubmit = async e => {
   $("chatSend").disabled = false;
 };
 renderPick(); say("bot", "Hi, I'm Marcus. Ask me a question about what you see in the app.");
+buildHelpers();
 renderSetup();
 render();
 setTab("setup");
