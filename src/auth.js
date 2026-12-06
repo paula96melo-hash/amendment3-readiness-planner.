@@ -1,6 +1,7 @@
 import { createClient } from "./supabase.js";
 const sb = createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
 const $ = id => document.getElementById(id);
+window.getToken = async () => (await sb.auth.getSession()).data.session?.access_token || null;
 let mode = "in";
 
 function setMode(m) {

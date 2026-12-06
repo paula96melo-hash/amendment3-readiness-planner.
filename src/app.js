@@ -3,55 +3,72 @@ let selected = [];
 const $ = id => document.getElementById(id);
 const base = () => compute([]);
 
+function setTab(t) {
+  document.querySelectorAll(".tab").forEach(s => s.hidden = s.id !== "tab-" + t);
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("kpibar").hidden = t === "agents";
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+
+function summary() {
+  const b = base(), c = compute(selected);
+  return `Selected options: ${c.chosen.map(o => o.name).join("; ") || "none"}. Days from request to payment: ${c.leadDays.toFixed(1)} (before ${b.leadDays.toFixed(1)}). Constraint: ${c.constraint.name} at ${Math.round(c.constraint.util * 100)}% busy. Yearly running cost: ${money(c.runningCost - c.salarySaved)} (before ${money(b.runningCost)}). Warnings: ${c.warnings.length ? c.warnings.join(" ") : "none"}.`;
+}
+window.appSummary = summary;
+
+function chart(b, c) {
+  const max = Math.max(...b.steps.map(s => s.wait)) * 1.1;
+  return c.steps.map((s, i) => {
+    const w0 = b.steps[i].wait / max * 100, w1 = s.wait / max * 100;
+    return `<div class="row"><span>${s.name}</span><div class="bars">
+      <i class="old" style="width:${w0}%"></i>${selected.length ? `<i class="new" style="width:${w1}%"></i>` : ""}</div>
+      <b>${s.wait.toFixed(1)}</b></div>`;
+  }).join("") + `<p class="help"><i class="dot old"></i> today ${selected.length ? `<i class="dot new"></i> with your choices` : ""}</p>`;
+}
+
 function render() {
   const b = base(), c = compute(selected);
-  const processSaving = b.runningCost - c.runningCost;       // from doing the work better
-  const salarySaving = c.salarySaved;                         // from cutting or merging jobs
-  const totalSaving = processSaving + salarySaving;
+  const salarySaving = c.salarySaved;
+  const totalSaving = (b.runningCost - c.runningCost) + salarySaving;
   const gap = D.generalRevenue * D.lossPercent / 100;
 
-  // Screen 1: map with times and money
-  $("map").innerHTML = c.steps.map((s, i) => {
-    const isC = s.id === c.constraint.id;
-    const w = Math.min(100, s.util * 100);
-    return `<div class="step ${isC ? "constraint" : ""}">
-      <div class="num">${i + 1}</div>
-      <div class="info"><b>${s.name}</b><span>${s.owner}</span>
-        <div class="bar"><i style="width:${w}%" class="${s.util > 1 ? "over" : ""}"></i></div>
-        <small>Busy level ${Math.round(s.util * 100)}% of capacity ${isC ? "· <strong>CONSTRAINT: the slowest step. Protect it first.</strong>" : ""}</small></div>
-      <div class="nums"><div>${s.wait.toFixed(1)} days wait<br><small>± ${s.sd.toFixed(1)} days (variation)</small></div>
-      <div>${money(s.costPerOrder)} per order</div></div></div>`;
-  }).join("");
-
-  // KPI cards
-  $("kpis").innerHTML = [
-    ["Days from request to payment", c.leadDays.toFixed(1), `before: ${b.leadDays.toFixed(1)}`],
-    ["Typical swing in days (variation)", "± " + c.spreadDays.toFixed(1), `before: ± ${b.spreadDays.toFixed(1)}`],
-    ["Yearly running cost of buying", money(c.runningCost - salarySaving), `before: ${money(b.runningCost)}`],
-    ["Yearly savings", money(totalSaving), `one-time cost: ${money(c.once)}`]
+  $("kpibar").innerHTML = [
+    ["Days, request to payment", c.leadDays.toFixed(1), `today ${b.leadDays.toFixed(1)}`],
+    ["Swing (variation)", "± " + c.spreadDays.toFixed(1) + " days", `today ± ${b.spreadDays.toFixed(1)}`],
+    ["Yearly running cost", money(c.runningCost - salarySaving), `today ${money(b.runningCost)}`],
+    ["Yearly savings", money(totalSaving), `one-time cost ${money(c.once)}`]
   ].map(k => `<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join("");
 
-  // Gap
-  $("gap").innerHTML = `The county could lose about <b>${money(gap)}</b> a year (${D.lossPercent}% of ${money(D.generalRevenue)}; sample figure from a statewide estimate). 
-    Fixing this one process closes <b>${(totalSaving / gap * 100).toFixed(1)}%</b> of that gap. Use the same method on other processes to close the rest.`;
+  $("flow").innerHTML = c.steps.map((s, i) => {
+    const isC = s.id === c.constraint.id, pct = Math.round(s.util * 100);
+    return `<div class="stepcard ${isC ? "constraint" : ""} ${s.util > 1 ? "over" : ""}">
+      ${isC ? `<em class="badge">Constraint</em>` : ""}
+      <div class="n">${i + 1}</div>
+      <h4>${s.name}</h4><small>${s.owner}</small>
+      <div class="meter"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="mrow"><span>Busy</span><b>${pct}%</b></div>
+      <div class="mrow"><span>Wait</span><b>${s.wait.toFixed(1)} days</b></div>
+      <div class="mrow"><span>Swing</span><b>± ${s.sd.toFixed(1)}</b></div>
+      <div class="mrow"><span>Cost per order</span><b>${money(s.costPerOrder)}</b></div></div>`;
+  }).join("");
+  $("chart").innerHTML = chart(b, c);
 
-  // Options by group
-  const groups = [["improve", "1. Improve the process first"], ["share", "2. Share services"], ["cut", "3. Cut services"], ["merge", "4. Merge last"]];
-  $("options").innerHTML = groups.map(([t, label]) => `<div class="group g-${t}"><h3>${label}</h3>` +
-    D.options.filter(o => o.type === t).map(o => `<label class="opt"><input type="checkbox" data-id="${o.id}" ${selected.includes(o.id) ? "checked" : ""}>
-      <span><b>${o.name}</b><br><small>${o.desc}</small></span></label>`).join("") + "</div>").join("");
+  const groups = [["improve", "1 · Improve the process first"], ["share", "2 · Share services"], ["cut", "3 · Cut services"], ["merge", "4 · Merge last"]];
+  $("options").innerHTML = groups.map(([t, label]) => `<div class="card group g-${t}"><h3>${label}</h3>` +
+    D.options.filter(o => o.type === t).map(o => `<label class="opt ${selected.includes(o.id) ? "on" : ""}"><input type="checkbox" data-id="${o.id}" ${selected.includes(o.id) ? "checked" : ""}>
+      <span><b>${o.name}</b><small>${o.desc}</small></span></label>`).join("") + "</div>").join("");
   document.querySelectorAll("#options input").forEach(el => el.onchange = e => {
     const id = e.target.dataset.id;
     selected = e.target.checked ? [...selected, id] : selected.filter(x => x !== id);
     render();
   });
-
-  // Warnings
   $("warnings").innerHTML = c.warnings.length
     ? c.warnings.map(w => `<div class="warn">⚠ ${w}</div>`).join("")
     : `<div class="ok">✔ No warnings. No step is overloaded and no cut hits the constraint.</div>`;
 
-  // Plan writer
+  $("gap").innerHTML = `The county could lose about <b>${money(gap)}</b> a year (${D.lossPercent}% of ${money(D.generalRevenue)}; sample figure from a statewide estimate). Fixing this one process closes <b>${(totalSaving / gap * 100).toFixed(1)}%</b> of that gap. Use the same method on other processes to close the rest.`;
+
   const names = c.chosen.map(o => `${o.name} (${o.type})`);
   $("plan").textContent =
 `PLAN FOR THE BOARD OF COUNTY COMMISSIONERS
@@ -60,7 +77,7 @@ ${D.county} · Service reviewed: buying something, from request to payment
 1. WHERE WE ARE
 It takes about ${b.leadDays.toFixed(1)} days to go from request to payment, with a swing of about ± ${b.spreadDays.toFixed(1)} days. The process costs about ${money(b.runningCost)} a year to run. The slowest step is "${b.constraint.name}", used at ${Math.round(b.constraint.util * 100)}% of its capacity.
 
-2. WHAT WE CHOSE (in the order: improve, share, cut, merge last)
+2. WHAT WE CHOSE (order: improve, share, cut, merge last)
 ${names.length ? names.map(n => "- " + n).join("\n") : "- Nothing chosen yet."}
 
 3. WHAT WE EXPECT
@@ -77,4 +94,34 @@ All numbers are sample data for a class demo. Replace them with the county's own
 $("copy").onclick = () => { navigator.clipboard.writeText($("plan").textContent); $("copy").textContent = "Copied!"; setTimeout(() => $("copy").textContent = "Copy the plan", 1500); };
 $("reset").onclick = () => { selected = []; render(); };
 $("best").onclick = () => { selected = ["i1", "i2", "i3", "s1"]; render(); };
+
+// ---------- Agents ----------
+const AGENTS = [
+  ["rita", "Rita", "Team lead", "opus"], ["marcus", "Marcus", "Process expert", "opus"], ["nina", "Nina", "Budget analyst", "sonnet"],
+  ["lia", "Lia", "Designer", "sonnet"], ["bruno", "Bruno", "Builder", "sonnet"], ["tess", "Tess", "Tester", "haiku"]
+];
+let agent = "marcus", history = [];
+function renderPick() {
+  $("agentPick").innerHTML = AGENTS.map(a => `<button data-a="${a[0]}" class="${a[0] === agent ? "on" : ""}"><b>${a[1]}</b><small>${a[2]}</small></button>`).join("");
+  document.querySelectorAll("#agentPick button").forEach(b => b.onclick = () => { agent = b.dataset.a; history = []; $("chat").innerHTML = ""; renderPick(); say("bot", `Hi, I'm ${AGENTS.find(a => a[0] === agent)[1]}. Ask me a question about what you see in the app.`); });
+}
+function say(who, text) { const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text; $("chat").appendChild(d); $("chat").scrollTop = 1e6; return d; }
+$("chatForm").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("chatInput").value.trim(); if (!q) return;
+  const token = window.getToken ? await window.getToken() : null;
+  if (!token) { $("chatNote").textContent = "Please sign in first. Guests cannot chat with the agents."; return; }
+  $("chatNote").textContent = ""; $("chatInput").value = ""; $("chatSend").disabled = true;
+  history.push({ role: "user", content: q }); say("me", q);
+  const wait = say("bot", "Thinking...");
+  try {
+    const r = await fetch("/.netlify/functions/agent", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token },
+      body: JSON.stringify({ agent, messages: history, context: summary() }) });
+    const data = await r.json();
+    wait.textContent = r.ok ? data.reply : "Sorry: " + (data.error || "something went wrong.");
+    if (r.ok) history.push({ role: "assistant", content: data.reply }); else history.pop();
+  } catch { wait.textContent = "Sorry: could not reach the agent server."; history.pop(); }
+  $("chatSend").disabled = false;
+};
+renderPick(); say("bot", "Hi, I'm Marcus. Ask me a question about what you see in the app.");
 render();

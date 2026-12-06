@@ -8,50 +8,89 @@
 </head>
 <body>
 <div id="userbar" hidden><span id="who"></span> · <b id="role"></b> <button id="signout" class="btn ghost">Sign out</button></div>
-<header>
-  <h1>Amendment 3 Readiness Planner</h1>
-  <p>Help small Florida counties cut running costs by fixing the process first, then planning what they can afford to keep.</p>
-  <span class="tag">Demo with sample data · one service: buying something, from request to payment</span>
-</header>
-<section id="login" class="loginbox">
-  <h2 id="authTitle">Sign in</h2>
-  <p class="help">Counties sign in to see their own plan. This demo has sample data only.</p>
-  <form id="authForm">
-    <label>Email<input id="email" type="email" required autocomplete="email"></label>
-    <label>Password (at least 6 characters)<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
-    <button id="authGo" class="btn" type="submit">Sign in</button>
-  </form>
-  <p id="authMsg" class="help"></p>
-  <button id="guest" class="btn ghost" type="button">Continue as guest (no account needed)</button>
-  <a href="#" id="authSwitch" onclick="return false">No account yet? Create one</a>
+
+<section id="login" class="hero">
+  <div class="heroTitle">
+    <div class="logo">A3</div>
+    <h1>Amendment 3 Readiness Planner</h1>
+    <p>Help small Florida counties lower their running costs by fixing the process first, then deciding what they can afford to keep.</p>
+  </div>
+  <div class="loginbox card">
+    <h2 id="authTitle">Sign in</h2>
+    <form id="authForm">
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label>Password (at least 6 characters)<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <button id="authGo" class="btn" type="submit">Sign in</button>
+    </form>
+    <p id="authMsg" class="help"></p>
+    <div class="or"><span>or</span></div>
+    <button id="guest" class="btn ghost" type="button">Continue as guest, no account needed</button>
+    <a href="#" id="authSwitch" onclick="return false">No account yet? Create one</a>
+  </div>
 </section>
+
 <div id="app" hidden>
-<main>
-  <section>
-    <h2>1. Map the process, find the slow step and the money</h2>
-    <p class="help">Each box is one step. The bar shows how busy the step is. The red-outlined step is the <b>constraint</b>: the step that limits the whole process.</p>
-    <div id="map"></div>
-  </section>
-  <section>
-    <h2>2. What if we change it?</h2>
-    <p class="help">Tick options. The order matters: improve the process first, then share services, then cut, and merge last.
-      <button id="best" class="btn">Try the recommended mix</button> <button id="reset" class="btn ghost">Start over</button></p>
-    <div id="options"></div>
-    <div id="warnings"></div>
-  </section>
-  <section>
-    <h2>3. Results</h2>
-    <div id="kpis" class="kpis"></div>
-    <p id="gap" class="gap"></p>
-  </section>
-  <section>
-    <h2>4. The plan for the commissioners</h2>
-    <pre id="plan"></pre>
-    <button id="copy" class="btn">Copy the plan</button>
-  </section>
-</main>
+  <header class="top">
+    <div class="brand"><div class="logo sm">A3</div><div><b>Amendment 3 Readiness Planner</b><small>Demo · sample data · buying process, from request to payment</small></div></div>
+    <nav id="tabs">
+      <button data-tab="map" class="on">1 · Process</button>
+      <button data-tab="whatif">2 · What if?</button>
+      <button data-tab="plan">3 · Plan</button>
+      <button data-tab="agents">4 · Agents</button>
+    </nav>
+  </header>
+
+  <div id="kpibar" class="kpis"></div>
+
+  <main>
+    <section id="tab-map" class="tab">
+      <div class="intro card">
+        <h2>Where does a purchase get stuck?</h2>
+        <p>Every purchase goes through nine steps. The <b>red card</b> is the <b>constraint</b>: the slowest step, which limits the whole process. Protect it first.</p>
+      </div>
+      <div class="flow" id="flow"></div>
+      <div class="grid2">
+        <div class="card"><h3>Days of waiting in each step</h3><div id="chart"></div></div>
+        <div class="card"><h3>How to read this</h3>
+          <ul class="legend">
+            <li><b>Busy level</b>: how full the step is. Above 100% means requests pile up.</li>
+            <li><b>Wait</b>: days a purchase sits before the step is done.</li>
+            <li><b>Swing (variation)</b>: how much that wait changes from one purchase to the next. A big swing makes planning hard.</li>
+            <li><b>Cost per order</b>: staff time in dollars.</li>
+          </ul></div>
+      </div>
+    </section>
+
+    <section id="tab-whatif" class="tab" hidden>
+      <div class="intro card"><h2>What if we change it?</h2>
+        <p>Tick options and watch the numbers at the top change. Go in this order: <b>improve</b> the process, <b>share</b> services, <b>cut</b>, and <b>merge</b> last.</p>
+        <button id="best" class="btn">Try the recommended mix</button> <button id="reset" class="btn ghost">Start over</button></div>
+      <div id="warnings"></div>
+      <div id="options" class="opts"></div>
+    </section>
+
+    <section id="tab-plan" class="tab" hidden>
+      <div class="card"><h2>Plan for the commissioners</h2>
+        <p class="help">Written in plain language from the choices you made.</p>
+        <pre id="plan"></pre>
+        <button id="copy" class="btn">Copy the plan</button></div>
+      <p id="gap" class="card gap"></p>
+    </section>
+
+    <section id="tab-agents" class="tab" hidden>
+      <div class="card">
+        <h2>Talk to your agent team</h2>
+        <p class="help">Pick a teammate and ask a question about what you see in the app. You need to be signed in (not guest).</p>
+        <div id="agentPick" class="pick"></div>
+        <div id="chat" class="chat"></div>
+        <form id="chatForm"><input id="chatInput" placeholder="Ask a question, for example: why is Quotes and bids the constraint?" autocomplete="off"><button class="btn" id="chatSend">Send</button></form>
+        <p id="chatNote" class="help"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Sample data only. The Board of County Commissioners makes the decisions.</footer>
 </div>
-<footer>Sample data only. The Board of County Commissioners makes the decisions.</footer>
+
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>

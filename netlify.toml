@@ -1,3 +1,7 @@
-# Netlify settings: this app has no build step, the folder "src" is published as is.
+# Netlify settings: no build step. The folder "src" is the website. The folder "netlify/functions" holds the agent server code.
 [build]
   publish = "src"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
