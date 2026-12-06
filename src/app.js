@@ -1,7 +1,30 @@
 const D = window.DEMO;
+const SAMPLE = JSON.parse(JSON.stringify({ county: D.county, generalRevenue: D.generalRevenue, lossPercent: D.lossPercent, ordersPerMonth: D.ordersPerMonth, steps: D.steps }));
+try { const saved = JSON.parse(localStorage.getItem("a3plan") || "null"); if (saved && saved.steps && saved.steps.length) Object.assign(D, saved); } catch (e) {}
 let selected = [];
 const $ = id => document.getElementById(id);
 const base = () => compute([]);
+
+function persist() { try { localStorage.setItem("a3plan", JSON.stringify({ county: D.county, generalRevenue: D.generalRevenue, lossPercent: D.lossPercent, ordersPerMonth: D.ordersPerMonth, steps: D.steps })); $("saveNote").textContent = "Saved in this browser."; } catch (e) { $("saveNote").textContent = ""; } }
+const FIELDS = [["name", "Step name", "text"], ["owner", "Who does it", "text"], ["hours", "Hours", "number"], ["rate", "$ per hour", "number"], ["wait", "Wait (days)", "number"], ["sd", "Swing (days)", "number"], ["cap", "Capacity per month", "number"]];
+function renderSetup() {
+  $("sCounty").value = D.county; $("sRevenue").value = D.generalRevenue; $("sLoss").value = D.lossPercent; $("sOrders").value = D.ordersPerMonth;
+  $("stepTable").innerHTML = "<tr><th>#</th>" + FIELDS.map(f => `<th>${f[1]}</th>`).join("") + "<th></th></tr>" +
+    D.steps.map((s, i) => `<tr><td>${i + 1}</td>` + FIELDS.map(f => `<td><input data-i="${i}" data-f="${f[0]}" type="${f[2]}" ${f[2] === "number" ? 'step="any" min="0"' : ""} value="${String(s[f[0]]).replace(/"/g, "&quot;")}"></td>`).join("") +
+      `<td><button class="x" data-del="${i}" title="Remove this step">✕</button></td></tr>`).join("");
+  document.querySelectorAll("#stepTable input").forEach(el => el.onchange = e => {
+    const f = e.target.dataset.f, i = +e.target.dataset.i;
+    D.steps[i][f] = e.target.type === "number" ? Math.max(0, parseFloat(e.target.value) || 0) : e.target.value;
+    if (f === "cap" && !D.steps[i].cap) D.steps[i].cap = 1;
+    persist(); render();
+  });
+  document.querySelectorAll("#stepTable [data-del]").forEach(b => b.onclick = () => { if (D.steps.length > 1) { D.steps.splice(+b.dataset.del, 1); persist(); renderSetup(); render(); } });
+}
+[["sCounty", "county", false], ["sRevenue", "generalRevenue", true], ["sLoss", "lossPercent", true], ["sOrders", "ordersPerMonth", true]].forEach(([id, k, num]) =>
+  $(id).onchange = e => { D[k] = num ? Math.max(num && k === "ordersPerMonth" ? 1 : 0, parseFloat(e.target.value) || 0) : e.target.value; persist(); render(); });
+$("addStep").onclick = () => { D.steps.push({ id: "s" + Date.now(), name: "New step", owner: "Who does it", hours: 0.5, rate: 35, wait: 1, sd: 0.5, cap: 200, fixed: 0 }); persist(); renderSetup(); render(); };
+$("loadSample").onclick = () => { Object.assign(D, JSON.parse(JSON.stringify(SAMPLE))); selected = []; persist(); renderSetup(); render(); };
+$("toMap").onclick = () => setTab("map");
 
 function setTab(t) {
   document.querySelectorAll(".tab").forEach(s => s.hidden = s.id !== "tab-" + t);
@@ -28,6 +51,7 @@ function chart(b, c) {
 }
 
 function render() {
+  if (!D.steps.length) return;
   const b = base(), c = compute(selected);
   const salarySaving = c.salarySaved;
   const totalSaving = (b.runningCost - c.runningCost) + salarySaving;
@@ -124,4 +148,6 @@ $("chatForm").onsubmit = async e => {
   $("chatSend").disabled = false;
 };
 renderPick(); say("bot", "Hi, I'm Marcus. Ask me a question about what you see in the app.");
+renderSetup();
 render();
+setTab("setup");
