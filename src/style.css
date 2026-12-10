@@ -162,3 +162,7 @@ body{overflow-x:hidden}
 .photo{width:100%;height:420px;object-fit:cover;object-position:center 35%;border-radius:4px;display:block}
 .graphic svg{width:100%;max-width:760px;height:auto;display:block;margin:0 auto;border-radius:4px}
 .pic.tall svg{width:100%;height:100%;max-height:none}
+/* larger, crisper drawings */
+.pic svg{width:86%;max-height:94%;shape-rendering:geometricPrecision}
+.pic.sm svg{width:90%}
+.pic.tall svg{width:100%;max-height:none}
