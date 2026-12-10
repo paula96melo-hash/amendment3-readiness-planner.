@@ -107,3 +107,55 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 #productbar{background:#111;color:#e8dfd0;text-align:center;font-size:13px;padding:7px 12px;letter-spacing:.02em}#productbar b{color:#fff}#productbar span{opacity:.7;margin-left:6px}
 .eyebrow2{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--muted)}
 .heroTitle small.eyebrow2{display:block;margin-bottom:12px}
+
+/* ===== Website structure (multi-page) ===== */
+.page{min-height:60vh}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw}
+.top .brand{text-decoration:none;color:#111}
+#nav{display:flex;gap:26px;flex-wrap:wrap}
+#nav a,.siteFoot nav a{color:#111;text-decoration:none;font:500 14px Raleway,sans-serif;border-bottom:2px solid transparent;padding:4px 0}
+#nav a:hover{border-color:#8d8372}#nav a.on{border-color:#111}
+.more{display:inline-block;margin-top:6px;color:#111;font-weight:600;text-decoration:none;border-bottom:1px solid #111}
+.lead{font-size:17px;color:var(--muted);max-width:720px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:44px 0 18px}
+.sectionHead h2{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;padding-bottom:48px}
+.tiles h4{margin:4px 0 4px}.tiles p{margin:0;color:var(--muted);font-size:14.5px}
+.pic.sm{height:150px;margin-bottom:12px}.pic.wide{height:300px}.pic.tall{height:100%;min-height:380px}
+.pic.p1{background:var(--soft)}.pic.p2{background:#c9d0d6}.pic.p3{background:#d9b9a8}
+.aboutVisual{padding:34px 0 0}
+.whyBand .whyIn{display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;align-items:start}
+.whyBand p{margin:0 0 12px}
+.newsBand{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.newsBox{max-width:620px}
+.inlineForm{display:flex;gap:10px;flex-wrap:wrap}
+.inlineForm input,.plainForm input,.plainForm textarea{font:15px Raleway,sans-serif;padding:11px 14px;border:1px solid #111;background:transparent;border-radius:10px;width:100%}
+.inlineForm input{flex:1;min-width:200px;width:auto}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-bottom:48px}
+.team div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.team b{font:500 19px "Space Grotesk",sans-serif}.team span{color:var(--muted);font-size:14px}
+.offerGrid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ctaMini{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px}
+.ctaMini h2{margin-bottom:4px}.ctaMini p{margin:0}
+.pillbtn.ghost{background:transparent;color:#111;border:1px solid #111}
+.contactGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;padding-top:34px;padding-bottom:50px;align-items:stretch}
+.plainForm{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.plainForm label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+.plainForm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plainForm button{align-self:flex-start}
+.siteFoot{background:#111;color:#e8dfd0;padding:34px 0 20px;margin-top:50px}
+.siteFoot .footIn{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.siteFoot b{font:500 22px "Space Grotesk",sans-serif}
+.siteFoot nav{display:flex;gap:20px;flex-wrap:wrap}.siteFoot nav a{color:#e8dfd0}
+.siteFoot .footNote{font-size:13px;color:#b9ae9c;margin-top:18px}
+/* planner inside the website */
+#page-planner .hero{min-height:70vh}
+#productbar{padding:12px 5vw;background:var(--soft);font-size:14px;border-bottom:1px solid var(--line)}
+#page-planner #tabs{padding:12px 5vw 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.heroRow,.whyBand .whyIn,.contactGrid{grid-template-columns:1fr}.plainForm .two{grid-template-columns:1fr}.pic.tall{min-height:220px}}
+.page>.band{margin-left:0;margin-right:0}
+body{overflow-x:hidden}
+#productbar,#productbar b,#productbar span{color:#111}#productbar span{color:var(--muted)}
+.band.whyBand{display:block}
+.whyBand .whyIn{display:grid;grid-template-columns:1fr 1.6fr;gap:5vw;align-items:start;padding:0 5vw}
+.whyBand .whyIn p{font-size:15.5px}

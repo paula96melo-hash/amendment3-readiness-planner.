@@ -28,12 +28,11 @@ $("toMap").onclick = () => setTab("map");
 
 function setTab(t) {
   document.querySelectorAll(".tab").forEach(s => s.hidden = s.id !== "tab-" + t);
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t && !b.dataset.scroll));
-  $("kpibar").hidden = t === "agents" || t === "about";
-  $("productbar").hidden = t === "about";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  $("kpibar").hidden = t === "agents";
   window.scrollTo({ top: 0 });
 }
-document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); if (b.dataset.scroll) setTimeout(() => $(b.dataset.scroll).scrollIntoView({ behavior: "smooth" }), 50); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
 
 function summary() {
   const b = base(), c = compute(selected);
@@ -199,15 +198,5 @@ renderPick(); say("bot", "Hi, I'm Marcus. Ask me a question about what you see i
 buildHelpers();
 renderSetup();
 render();
-setTab("about");
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => setTab(b.dataset.go));
+setTab("setup");
 
-$("contactForm").onsubmit = async e => {
-  e.preventDefault();
-  const f = e.target;
-  try {
-    const r = await fetch("/", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)).toString() });
-    if (!r.ok) throw 0;
-    f.reset(); $("contactMsg").textContent = "Thank you! Your message was sent.";
-  } catch (err) { $("contactMsg").textContent = "Sorry, the message could not be sent right now."; }
-};

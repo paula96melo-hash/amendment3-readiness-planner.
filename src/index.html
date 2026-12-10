@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steady Flow Advisors · Amendment 3 Readiness Planner</title>
+<meta name="description" content="Steady Flow Advisors helps small Florida counties lower their running costs after Amendment 3 by fixing the process first.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -11,119 +12,154 @@
 <body>
 <div id="userbar" hidden><span id="who"></span> · <b id="role"></b> <button id="signout" class="btn ghost">Sign out</button></div>
 
-<section id="login" class="hero">
-  <div class="heroTitle">
-    <div class="logo">A3</div>
-    <small class="eyebrow2">STEADY FLOW ADVISORS</small>
-    <h1>Amendment 3 Readiness Planner</h1>
-    <p>Our software product for small Florida counties: lower running costs by fixing the process first, then decide what the county can afford to keep.</p>
+<header class="top">
+  <a class="brand" href="#/home" data-page="home"><b>Steady Flow Advisors</b></a>
+  <nav id="nav">
+    <a href="#/home" data-page="home">Home</a>
+    <a href="#/about" data-page="about">About</a>
+    <a href="#/services" data-page="services">Services</a>
+    <a href="#/planner" data-page="planner">Planner</a>
+    <a href="#/contact" data-page="contact">Contact</a>
+  </nav>
+</header>
+
+<div id="pages">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home">
+  <div class="wrap">
+    <div class="heroRow">
+      <h1>We help small counties run on less, without cutting what matters</h1>
+      <div class="heroText">
+        <p>Florida voters just cut homeowners' property taxes, and counties still have to pay for deputies, ambulances and roads. Steady Flow Advisors is a process improvement consulting company. We lower a county's running costs by fixing how the work gets done, so fewer services have to be cut.</p>
+        <p>Our first product, the <b>Amendment 3 Readiness Planner</b>, maps one process, finds the slowest step, ties dollars to every step and tests the choices. A person always decides.</p>
+        <button class="pillbtn" data-page="planner">Try the planner</button> <button class="pillbtn ghost" data-page="contact">Talk to us</button>
+      </div>
+    </div>
+    <div class="triptych">
+      <article><div class="pic p1"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="70" r="11"/><circle cx="76" cy="70" r="11"/><circle cx="122" cy="70" r="14" fill="#d8756a"/><circle cx="170" cy="70" r="11"/><path d="M41 70h24M87 70h21M136 70h23"/><path d="M122 42v-14M110 30h24"/></svg></div><h3>Amendment 3 Readiness Planner</h3><p class="price">Our software product</p><p>Five AI helpers turn one county process into a plain-language plan for the commissioners.</p><a class="more" href="#/services" data-page="services">Learn more →</a></article>
+      <article><div class="pic p2"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="48" r="14"/><path d="M36 112c0-24 12-36 26-36s26 12 26 36"/><circle cx="138" cy="52" r="12"/><path d="M116 112c0-20 10-30 22-30s22 10 22 30"/><path d="M92 30h16m-8-8v16"/></svg></div><h3>Process improvement consulting</h3><p class="price">Optional hands-on help</p><p>Our consultants work with county staff to find the constraint and reduce variation.</p><a class="more" href="#/services" data-page="services">Learn more →</a></article>
+      <article><div class="pic p3"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118h140M44 118V70m38 48V70m38 48V70m38 48V70"/><path d="M36 70h128L100 38z" fill="#cdbba3"/><circle cx="100" cy="24" r="6"/><path d="M60 30l-12-10M140 30l12-10"/></svg></div><h3>Group programs for counties</h3><p class="price">One agreement for many counties</p><p>We work through the association that serves small counties so many can start together.</p><a class="more" href="#/services" data-page="services">Learn more →</a></article>
+    </div>
   </div>
-  <div class="loginbox card">
-    <h2 id="authTitle">Sign in</h2>
-    <form id="authForm">
-      <label>Email<input id="email" type="email" required autocomplete="email"></label>
-      <label>Password (at least 6 characters)<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
-      <button id="authGo" class="btn" type="submit">Sign in</button>
-    </form>
-    <p id="authMsg" class="help"></p>
-    <div class="or"><span>or</span></div>
-    <button id="guest" class="btn ghost" type="button">Continue as guest, no account needed</button>
-    <a href="#" id="authSwitch" onclick="return false">No account yet? Create one</a>
+  <div class="band whyBand"><div class="wrap whyIn">
+    <h2>Why we exist</h2>
+    <div><p>Amendment 3 passed on Nov. 3, 2026, with about 62% of the vote. From 2027 the exempt part of a homesteaded property's value rises to $150,000, and to $250,000 in 2028. Taxes on main homes are about 35% of a typical county budget. Statewide, counties lose about 16% of their usable money, and much more in some small counties.</p>
+    <p>Budget software mostly helps build the budget document. We answer a different question: "Amendment 3 just cut our income, so what do we do now?" We lower running costs before suggesting cuts, and we warn when a cut would hit the slowest step.</p></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sectionHead"><h2>How it works</h2><button class="pillbtn ghost" data-page="planner">Open the planner</button></div>
+    <div class="tiles">
+      <div><div class="pic sm p1"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="20" width="100" height="100" rx="8" fill="#cdbba3"/><path d="M68 46h64M68 66h64M68 86h40"/><circle cx="136" cy="96" r="10" fill="#d8756a"/></svg></div><h4>1 · Set up</h4><p>Describe one process, step by step.</p></div>
+      <div><div class="pic sm p2"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="30" width="44" height="30" rx="6"/><rect x="78" y="80" width="44" height="30" rx="6" fill="#d8756a"/><rect x="132" y="30" width="44" height="30" rx="6"/><path d="M68 45h64M100 60v20"/></svg></div><h4>2 · See the slow step</h4><p>Find the constraint and the money in each step.</p></div>
+      <div><div class="pic sm p3"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 100V60M80 100V40M120 100V70M160 100V50"/><path d="M30 100h140"/><path d="M40 60l40-20 40 30 40-20" stroke-dasharray="4 5"/></svg></div><h4>3 · Test what-ifs</h4><p>Improve, share, cut, merge last.</p></div>
+      <div><div class="pic sm p1"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="52" y="14" width="96" height="112" rx="6" fill="#cdbba3"/><path d="M68 40h64M68 58h64M68 76h64M68 94h36"/><path d="M118 104l8 8 16-18" stroke="#3f7a4f"/></svg></div><h4>4 · Get the plan</h4><p>A plain-language page for the commissioners.</p></div>
+    </div>
   </div>
+  <div class="band newsBand"><div class="wrap">
+    <div class="newsBox">
+      <h3>Stay ahead of Amendment 3</h3>
+      <p>Get short updates on what Amendment 3 means for county budgets.</p>
+      <form id="newsForm" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="inlineForm">
+        <input type="hidden" name="form-name" value="newsletter"><p hidden><label>Do not fill: <input name="bot-field"></label></p>
+        <input name="email" type="email" placeholder="Email address" required aria-label="Email address"><button class="pillbtn dark" type="submit">Sign up</button>
+      </form>
+      <p class="formMsg help"></p>
+    </div>
+  </div></div>
 </section>
 
-<div id="app" hidden>
-  <header class="top">
-    <div class="brand"><b>Steady Flow Advisors</b></div>
+<!-- ================= ABOUT ================= -->
+<section class="page" id="page-about" hidden>
+  <div class="wrap">
+    <div class="heroRow">
+      <div><h1>Process first. Cuts last.</h1></div>
+      <div class="heroText"><p>Steady Flow Advisors exists because the next few budget seasons will be hard for small Florida counties, and most of them have very few staff. We believe a county should first look at how its work gets done, because a slow, unpredictable process quietly costs money every day.</p>
+      <p>When the process is fixed, leaders can decide with clear eyes what the county can afford to keep. A person always makes that decision, never the software.</p></div>
+    </div>
+    <div class="aboutVisual"><div class="pic wide p2"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="40" r="16"/><path d="M68 110c0-26 14-40 32-40s32 14 32 40"/><circle cx="38" cy="62" r="10"/><path d="M18 108c0-18 8-28 20-28"/><circle cx="162" cy="62" r="10"/><path d="M182 108c0-18-8-28-20-28"/></svg></div></div>
+
+    <div class="sectionHead"><h2>Our method</h2></div>
+    <div class="offerGrid three">
+      <div><b>Value chain</b><span>The steps that turn a request into a result, from start to finish. We draw them first, so everyone sees the same picture.</span></div>
+      <div><b>Theory of Constraints</b><span>In every process, one step is the slowest and limits everything. We find it and protect it first. Cutting there makes things worse.</span></div>
+      <div><b>Six Sigma variation</b><span>When a step takes one day for one request and ten for the next, planning becomes hard and staff time is wasted. We reduce that swing.</span></div>
+    </div>
+
+    <div class="sectionHead"><h2>Meet the AI helpers</h2></div>
+    <p class="lead">An AI helper (also called an AI agent) is a computer program that does one job on its own. Each one helps in a different part of the planner.</p>
+    <div class="team">
+      <div><b>Sofia</b><span>Setup guide. Helps you describe a process.</span></div>
+      <div><b>Marcus</b><span>Process expert. Explains the constraint and the swing.</span></div>
+      <div><b>Nina</b><span>Budget analyst. Ties dollars to each step.</span></div>
+      <div><b>Rita</b><span>Team lead. Helps you present the plan.</span></div>
+      <div><b>Lia</b><span>Designer. Keeps screens simple for busy staff.</span></div>
+      <div><b>Bruno</b><span>Builder. Makes small, safe changes to the app.</span></div>
+      <div><b>Tess</b><span>Tester. Checks that the numbers add up.</span></div>
+    </div>
+  </div>
+  <div class="band ctaMini"><div><h2>Want to know more?</h2><p>Tell us about your county. This is a class project, so the contact form is a demonstration.</p></div><button class="pillbtn dark" data-page="contact">Contact us</button></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="page-services" hidden>
+  <div class="wrap">
+    <div class="heroRow">
+      <h1>Services</h1>
+      <div class="heroText"><p>Start small, with software and a few hands-on hours, and grow only if it helps. Our price must always be lower than the staff time we save.</p></div>
+    </div>
+    <div class="triptych">
+      <article><div class="pic p1"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="70" r="11"/><circle cx="76" cy="70" r="11"/><circle cx="122" cy="70" r="14" fill="#d8756a"/><circle cx="170" cy="70" r="11"/><path d="M41 70h24M87 70h21M136 70h23"/><path d="M122 42v-14M110 30h24"/></svg></div><h3>Amendment 3 Readiness Planner</h3><p class="price">Software · price to be decided</p>
+        <p>Map one county process, find the constraint, tie dollars to each step, test what-ifs and get a plan. Includes the AI helpers.</p><button class="pillbtn" data-page="planner">Try the demo</button></article>
+      <article><div class="pic p2"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="48" r="14"/><path d="M36 112c0-24 12-36 26-36s26 12 26 36"/><circle cx="138" cy="52" r="12"/><path d="M116 112c0-20 10-30 22-30s22 10 22 30"/><path d="M92 30h16m-8-8v16"/></svg></div><h3>Process improvement consulting</h3><p class="price">Optional · price to be decided</p>
+        <p>A consultant from our company runs the process mapping and improvement work with your staff, using the software.</p><button class="pillbtn ghost" data-page="contact">Ask about consulting</button></article>
+      <article><div class="pic p3"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118h140M44 118V70m38 48V70m38 48V70m38 48V70"/><path d="M36 70h128L100 38z" fill="#cdbba3"/><circle cx="100" cy="24" r="6"/><path d="M60 30l-12-10M140 30l12-10"/></svg></div><h3>Group programs for counties</h3><p class="price">One agreement · price to be decided</p>
+        <p>One agreement for many small counties, through the association that serves them, so they can compare and share services.</p><button class="pillbtn ghost" data-page="contact">Ask about group deals</button></article>
+    </div>
+    <div class="sectionHead"><h2>How a county can buy</h2></div>
+    <div class="offerGrid">
+      <div><b>1 · Small pilot</b><span>A low-price trial that stays under a county's lowest purchase limits, so staff can approve it fast.</span><em>Limits differ in every county</em></div>
+      <div><b>2 · Shared contract</b><span>Once one government awards us a contract, others may buy under it ("piggybacking").</span><em>Not every county allows it</em></div>
+      <div><b>3 · Group deal</b><span>We sell through the association that serves small counties, so one agreement can reach many.</span><em>To be confirmed</em></div>
+      <div><b>4 · Yearly subscription</b><span>The county keeps using the planner every budget season.</span><em>Price to be decided</em></div>
+    </div>
+  </div>
+  <div class="band ctaMini"><div><h2>Ready to plan for Amendment 3?</h2><p>Tell us about your county and we will get back to you.</p></div><button class="pillbtn dark" data-page="contact">Contact us</button></div>
+</section>
+
+<!-- ================= PLANNER ================= -->
+<section class="page" id="page-planner" hidden>
+  <section id="login" class="hero">
+    <div class="heroTitle">
+      <small class="eyebrow2">THE PLANNER · A PRODUCT OF STEADY FLOW ADVISORS</small>
+      <h1>Amendment 3 Readiness Planner</h1>
+      <p>Sign in to use the planner, or continue as a guest to look around with sample data.</p>
+    </div>
+    <div class="loginbox card">
+      <h2 id="authTitle">Sign in</h2>
+      <form id="authForm">
+        <label>Email<input id="email" type="email" required autocomplete="email"></label>
+        <label>Password (at least 6 characters)<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+        <button id="authGo" class="btn" type="submit">Sign in</button>
+      </form>
+      <p id="authMsg" class="help"></p>
+      <div class="or"><span>or</span></div>
+      <button id="guest" class="btn ghost" type="button">Continue as guest, no account needed</button>
+      <a href="#" id="authSwitch" onclick="return false">No account yet? Create one</a>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <div id="productbar">Product: <b>Amendment 3 Readiness Planner</b> <span>by Steady Flow Advisors</span></div>
     <nav id="tabs">
-      <button data-tab="about" class="on">About</button>
-      <button data-tab="setup">Set up</button>
-      <button data-tab="map">Process</button>
-      <button data-tab="whatif">What if?</button>
-      <button data-tab="plan">Plan</button>
-      <button data-tab="agents">Agents</button>
-      <button data-tab="about" data-scroll="contact">Contact</button>
+      <button data-tab="setup" class="on">0 · Set up</button>
+      <button data-tab="map">1 · Process</button>
+      <button data-tab="whatif">2 · What if?</button>
+      <button data-tab="plan">3 · Plan</button>
+      <button data-tab="agents">4 · Agents</button>
     </nav>
-  </header>
-
-  <div id="productbar" hidden>Product: <b>Amendment 3 Readiness Planner</b> <span>by Steady Flow Advisors</span></div>
-  <div id="kpibar" class="kpis"></div>
-
-  <main>
-    <section id="tab-about" class="tab">
-      <div class="heroRow">
-        <h1>We help small counties run on less, without cutting what matters</h1>
-        <div class="heroText">
-          <p>Steady Flow Advisors is a process improvement consulting company for Florida's small counties. Florida voters just cut homeowners' property taxes, and counties still have to pay for deputies, ambulances and roads. We lower their running costs by fixing how the work gets done, so fewer services have to be cut.</p>
-          <p>Our first product is the <b>Amendment 3 Readiness Planner</b>: software that maps one process, finds the slowest step, ties dollars to every step and tests the choices in a fixed order (improve, share, cut, merge last). A person always decides.</p>
-          <button class="pillbtn" data-go="setup">Try the planner</button>
-        </div>
-      </div>
-
-      <div class="triptych">
-        <article>
-          <div class="pic p1"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="70" r="11"/><circle cx="76" cy="70" r="11"/><circle cx="122" cy="70" r="14" fill="#d8756a"/><circle cx="170" cy="70" r="11"/><path d="M41 70h24M87 70h21M136 70h23"/><path d="M122 42v-14M110 30h24"/></svg></div>
-          <h3>Amendment 3 Readiness Planner</h3>
-          <p class="price">Our software product · price to be decided</p>
-          <p>Five AI helpers (process mapper, time finder, money map, what-if planner and plan writer) turn one county process into a plain-language plan for the commissioners.</p>
-        </article>
-        <article>
-          <div class="pic p2"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="48" r="14"/><path d="M36 112c0-24 12-36 26-36s26 12 26 36"/><circle cx="138" cy="52" r="12"/><path d="M116 112c0-20 10-30 22-30s22 10 22 30"/><path d="M92 30h16m-8-8v16"/></svg></div>
-          <h3>Process improvement consulting</h3>
-          <p class="price">Optional hands-on help · price to be decided</p>
-          <p>Our consultants work with county staff to map a process, find its constraint and reduce variation, using the software, so the county can lower running costs before it cuts services.</p>
-        </article>
-        <article>
-          <div class="pic p3"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118h140M44 118V70m38 48V70m38 48V70m38 48V70"/><path d="M36 70h128L100 38z" fill="#cdbba3"/><circle cx="100" cy="24" r="6"/><path d="M60 30l-12-10M140 30l12-10"/></svg></div>
-          <h3>Group programs for counties</h3>
-          <p class="price">One agreement for many counties · price to be decided</p>
-          <p>We work through the association that serves small counties, so many counties can start together with one agreement and compare how they share services.</p>
-        </article>
-      </div>
-
-      <div class="band whyBand">
-        <h2>Why we exist</h2>
-        <p>Amendment 3 passed on Nov. 3, 2026, with about 62% of the vote. From 2027 the exempt part of a homesteaded property's value rises to $150,000, and to $250,000 in 2028. Taxes on main homes are about 35% of a typical county budget. Statewide, counties lose about 16% of their usable money, and much more in some small counties.</p>
-        <p>Budget software mostly helps build the budget document. We answer a different question: "Amendment 3 just cut our income, so what do we do now?" We lower running costs before suggesting cuts, and we warn when a cut would hit the slowest step.</p>
-      </div>
-
-      <div class="offers">
-        <h2>Who we help</h2>
-        <div class="offerGrid">
-          <div><b>29 small counties</b><span>Florida's "fiscally constrained" counties have the least room to absorb the loss. Together they are expected to lose about $107 million in the first two years.</span></div>
-          <div><b>Who uses the tool</b><span>Finance staff (often the Clerk of the Circuit Court), the county administrator's office and purchasing staff.</span></div>
-          <div><b>Who decides</b><span>The Board of County Commissioners reviews the plan, changes it and adopts the budget.</span></div>
-          <div><b>Who comes next</b><span>Small cities inside those counties, and neighbors who want to share services.</span></div>
-        </div>
-      </div>
-
-      <div class="offers" style="padding-top:10px">
-        <h2>How we make money</h2>
-        <div class="offerGrid">
-          <div><b>Pilot</b><span>A short trial for one county, small enough for staff to approve fast.</span><em>Price to be decided</em></div>
-          <div><b>Yearly subscription</b><span>The county keeps using the planner each budget season.</span><em>Price to be decided</em></div>
-          <div><b>Group agreement</b><span>One deal for many small counties through their association.</span><em>Price to be decided</em></div>
-          <div><b>Consulting (optional)</b><span>Hands-on process improvement help from our consultants.</span><em>Price to be decided</em></div>
-        </div>
-        <p class="help">Our price must always be lower than the staff time we save. The demo follows one everyday service, buying something from request to payment, with sample data.</p>
-      </div>
-
-      <div class="band ctaBand" id="contact">
-        <div><h2>Ready to plan for Amendment 3?</h2><p>Tell us about your county and we will get back to you. This is a class project, so this form is only a demonstration of how a county would reach us.</p></div>
-        <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact">
-          <p hidden><label>Do not fill this in: <input name="bot-field"></label></p>
-          <div class="two"><label>First name<input name="first" required></label><label>Last name<input name="last" required></label></div>
-          <label>Email<input name="email" type="email" required></label>
-          <label>Message<textarea name="message" rows="3" required></textarea></label>
-          <button class="pillbtn dark" type="submit">Submit</button>
-          <p id="contactMsg" class="help"></p>
-        </form>
-      </div>
-
-      <div class="bigFoot"><b>Steady Flow Advisors</b><span>Maker of the Amendment 3 Readiness Planner · class project, sample data only</span></div>
-    </section>
-
+    <div id="kpibar" class="kpis"></div>
+    <main>
     <section id="tab-setup" class="tab" hidden>
       <div class="intro card">
         <h2>Step 0 · Describe your county's process</h2>
@@ -189,14 +225,45 @@
         <p id="chatNote" class="help"></p>
       </div>
     </section>
-  </main>
-  <footer>Sample data only. The Board of County Commissioners makes the decisions.</footer>
+    </main>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" hidden>
+  <div class="wrap contactGrid">
+    <div>
+      <h1>Let's talk about your county</h1>
+      <p class="lead">Share a few details below and we will get back to you. This is a class project, so the form is only a demonstration of how a county would reach us.</p>
+      <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="plainForm">
+        <input type="hidden" name="form-name" value="contact"><p hidden><label>Do not fill: <input name="bot-field"></label></p>
+        <div class="two"><label>First name<input name="first" required></label><label>Last name<input name="last" required></label></div>
+        <label>Email<input name="email" type="email" required></label>
+        <label>County (optional)<input name="county"></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button class="pillbtn dark" type="submit">Send</button>
+        <p class="formMsg help"></p>
+      </form>
+    </div>
+    <div class="pic tall p3"><svg viewBox="0 0 200 140" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118h140M44 118V70m38 48V70m38 48V70m38 48V70"/><path d="M36 70h128L100 38z" fill="#cdbba3"/><circle cx="100" cy="24" r="6"/><path d="M60 30l-12-10M140 30l12-10"/></svg></div>
+  </div>
+</section>
+
 </div>
+
+<footer class="siteFoot">
+  <div class="wrap footIn">
+    <b>Steady Flow Advisors</b>
+    <nav><a href="#/home" data-page="home">Home</a><a href="#/about" data-page="about">About</a><a href="#/services" data-page="services">Services</a><a href="#/planner" data-page="planner">Planner</a><a href="#/contact" data-page="contact">Contact</a></nav>
+  </div>
+  <div class="wrap footNote">Maker of the Amendment 3 Readiness Planner · class project · sample data only · the Board of County Commissioners makes the decisions.</div>
+</footer>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="model.js"></script>
 <script src="app.js"></script>
+<script src="site.js"></script>
 <script type="module" src="auth.js"></script>
 </body>
 </html>
