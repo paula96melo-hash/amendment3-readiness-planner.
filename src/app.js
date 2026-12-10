@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const base = () => compute([]);
 
 function persist() { try { localStorage.setItem("a3plan", JSON.stringify({ county: D.county, generalRevenue: D.generalRevenue, lossPercent: D.lossPercent, ordersPerMonth: D.ordersPerMonth, steps: D.steps })); $("saveNote").textContent = "Saved in this browser."; } catch (e) { $("saveNote").textContent = ""; } }
-const FIELDS = [["name", "Step name", "text"], ["owner", "Who does it", "text"], ["hours", "Hours", "number"], ["rate", "$ per hour", "number"], ["wait", "Wait (days)", "number"], ["sd", "Swing (days)", "number"], ["cap", "Capacity per month", "number"]];
+const FIELDS = [["name", "Step name", "text"], ["owner", "Who does it", "text"], ["hours", "Hours", "number"], ["rate", "$ per hour", "number"], ["wait", "Wait (days)", "number"], ["sd", "Swing (days)", "number"], ["cap", "Capacity (per month)", "number"]];
 function renderSetup() {
   $("sCounty").value = D.county; $("sRevenue").value = D.generalRevenue; $("sLoss").value = D.lossPercent; $("sOrders").value = D.ordersPerMonth;
   $("stepTable").innerHTML = "<tr><th>#</th>" + FIELDS.map(f => `<th>${f[1]}</th>`).join("") + "<th></th></tr>" +

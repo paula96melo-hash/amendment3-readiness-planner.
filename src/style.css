@@ -166,3 +166,15 @@ body{overflow-x:hidden}
 .pic svg{width:86%;max-height:94%;shape-rendering:geometricPrecision}
 .pic.sm svg{width:90%}
 .pic.tall svg{width:100%;max-height:none}
+/* Set up table: fits the card, no sideways scrolling on a computer screen */
+.tableWrap{overflow-x:visible}
+#stepTable{table-layout:fixed;min-width:0;width:100%}
+#stepTable th{vertical-align:bottom;line-height:1.25;padding:4px 4px}
+#stepTable td:nth-child(n),#stepTable td:nth-child(n) input{min-width:0}
+#stepTable th:nth-child(1),#stepTable td:nth-child(1){width:30px}
+#stepTable th:nth-child(2),#stepTable td:nth-child(2){width:21%}
+#stepTable th:nth-child(3),#stepTable td:nth-child(3){width:20%}
+#stepTable th:nth-child(n+4):nth-child(-n+8),#stepTable td:nth-child(n+4):nth-child(-n+8){width:9.5%}
+#stepTable th:nth-child(9),#stepTable td:nth-child(9){width:34px}
+#stepTable input{padding:8px 10px;text-overflow:ellipsis}
+@media(max-width:900px){.tableWrap{overflow-x:auto}#stepTable{table-layout:auto;min-width:860px}}
