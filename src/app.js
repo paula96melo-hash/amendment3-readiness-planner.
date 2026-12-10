@@ -30,6 +30,7 @@ function setTab(t) {
   document.querySelectorAll(".tab").forEach(s => s.hidden = s.id !== "tab-" + t);
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t && !b.dataset.scroll));
   $("kpibar").hidden = t === "agents" || t === "about";
+  $("productbar").hidden = t === "about";
   window.scrollTo({ top: 0 });
 }
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); if (b.dataset.scroll) setTimeout(() => $(b.dataset.scroll).scrollIntoView({ behavior: "smooth" }), 50); });

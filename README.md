@@ -1,4 +1,6 @@
-# Amendment 3 Readiness Planner
+# Steady Flow Advisors · Amendment 3 Readiness Planner
+Steady Flow Advisors is a process improvement consulting company for small Florida counties. The Amendment 3 Readiness Planner is its software product.
+
 Helps small Florida counties cut running costs after Amendment 3 by fixing the process first, then planning what they can afford to keep.
 
 **Demo:** one service, buying something from request to payment, with sample data (no paid key needed).
